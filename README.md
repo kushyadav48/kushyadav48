@@ -12,92 +12,18 @@
 
 <img src="assets/headings/projects.svg" width="100%" alt="PROJECTS_LIVE">
 
-<p><a href="https://github.com/kushyadav48/Neural-Pilot"><img src="assets/repos/neural-pilot.svg" width="100%" alt="Neural-Pilot — Python repository"></a></p>
+<p align="center"><a href="https://github.com/kushyadav48/Neural-Pilot"><img src="assets/repos/neural-pilot.svg" width="460" alt="Neural-Pilot — Python repository"></a></p>
 
-<p><a href="https://github.com/kushyadav48/Multi-agent-deep-researcher"><img src="assets/repos/multi-agent-deep-researcher.svg" width="100%" alt="Multi-agent-deep-researcher — Python repository"></a></p>
+<p align="center"><a href="https://github.com/kushyadav48/Multi-agent-deep-researcher"><img src="assets/repos/multi-agent-deep-researcher.svg" width="460" alt="Multi-agent-deep-researcher — Python repository"></a></p>
 
-<p><a href="https://github.com/kushyadav48/agentic_quant_lab"><img src="assets/repos/agentic-quant-lab.svg" width="100%" alt="agentic_quant_lab — Python repository"></a></p>
+<p align="center"><a href="https://github.com/kushyadav48/agentic_quant_lab"><img src="assets/repos/agentic-quant-lab.svg" width="460" alt="agentic_quant_lab — Python repository"></a></p>
 
-<p><a href="https://github.com/kushyadav48?tab=repositories"><img src="assets/repos/explore.svg" width="100%" alt="More repositories on GitHub"></a></p>
+<p align="center"><a href="https://github.com/kushyadav48?tab=repositories"><img src="assets/repos/explore.svg" width="460" alt="More repositories on GitHub"></a></p>
 
 <img src="assets/headings/activity.svg" width="100%" alt="ACTIVITY_MATRIX">
 
-<img src="assets/aeroplane-grid.gif" width="100%" alt="Animated silver aeroplane flying over a real monochrome GitHub contribution grid">
+<img src="assets/aeroplane-grid.gif" width="100%" alt="Animated aeroplane flying over the real green GitHub contribution grid and firing at days with commits">
 
 <img src="assets/stats.svg" width="100%" alt="Profile Signal — Stars, Contributions, Repositories and Followers">
-
-<img src="assets/headings/tech.svg" width="100%" alt="TECH_STACK">
-
-<img src="assets/tech/cat-languages.svg" width="100%" alt="LANGUAGES">
-
-<p>
-<a href="https://docs.python.org/3/"><img src="assets/tech/python.svg" height="40" alt="Python — official documentation"></a>
-<a href="https://en.cppreference.com/w/c"><img src="assets/tech/c.svg" height="40" alt="C — official documentation"></a>
-<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="assets/tech/javascript.svg" height="40" alt="JavaScript — official documentation"></a>
-</p>
-
-<img src="assets/tech/cat-ai-machine-learning.svg" width="100%" alt="AI / MACHINE LEARNING">
-
-<p>
-<a href="https://scikit-learn.org/stable/"><img src="assets/tech/machine-learning.svg" height="40" alt="Machine Learning — official documentation"></a>
-<a href="https://pytorch.org/tutorials/"><img src="assets/tech/deep-learning.svg" height="40" alt="Deep Learning — official documentation"></a>
-<a href="https://huggingface.co/docs/transformers"><img src="assets/tech/nlp.svg" height="40" alt="NLP — official documentation"></a>
-<a href="https://huggingface.co/docs/peft"><img src="assets/tech/model-fine-tuning.svg" height="40" alt="Model Fine-Tuning — official documentation"></a>
-<a href="https://platform.openai.com/docs/guides/embeddings"><img src="assets/tech/embeddings.svg" height="40" alt="Embeddings — official documentation"></a>
-<a href="https://huggingface.co/docs/evaluate"><img src="assets/tech/model-evaluation.svg" height="40" alt="Model Evaluation — official documentation"></a>
-</p>
-
-<img src="assets/tech/cat-generative-ai.svg" width="100%" alt="GENERATIVE AI">
-
-<p>
-<a href="https://huggingface.co/docs/transformers"><img src="assets/tech/llms.svg" height="40" alt="LLMs — official documentation"></a>
-<a href="https://docs.langchain.com/oss/python/langchain/rag"><img src="assets/tech/rag.svg" height="40" alt="RAG — official documentation"></a>
-<a href="https://platform.openai.com/docs/guides/prompt-engineering"><img src="assets/tech/prompt-engineering.svg" height="40" alt="Prompt Engineering — official documentation"></a>
-<a href="https://python.langchain.com/docs/introduction/"><img src="assets/tech/langchain.svg" height="40" alt="LangChain — official documentation"></a>
-<a href="https://langchain-ai.github.io/langgraph/"><img src="assets/tech/langgraph.svg" height="40" alt="LangGraph — official documentation"></a>
-</p>
-
-<img src="assets/tech/cat-agentic-ai.svg" width="100%" alt="AGENTIC AI">
-
-<p>
-<a href="https://docs.crewai.com/"><img src="assets/tech/crewai.svg" height="40" alt="CrewAI — official documentation"></a>
-<a href="https://docs.crewai.com/concepts/agents"><img src="assets/tech/multi-agent-systems.svg" height="40" alt="Multi-Agent Systems — official documentation"></a>
-<a href="https://langchain-ai.github.io/langgraph/concepts/why-langgraph/"><img src="assets/tech/deterministic-routing.svg" height="40" alt="Deterministic Routing — official documentation"></a>
-<a href="https://docs.langchain.com/oss/python/langchain/tools"><img src="assets/tech/tool-calling.svg" height="40" alt="Tool Calling — official documentation"></a>
-<a href="https://deepeval.com/docs/metrics-introduction"><img src="assets/tech/agent-evaluation.svg" height="40" alt="Agent Evaluation — official documentation"></a>
-</p>
-
-<img src="assets/tech/cat-backend-frameworks.svg" width="100%" alt="BACKEND &amp; FRAMEWORKS">
-
-<p>
-<a href="https://fastapi.tiangolo.com/"><img src="assets/tech/fastapi.svg" height="40" alt="FastAPI — official documentation"></a>
-<a href="https://developer.mozilla.org/en-US/docs/Glossary/REST"><img src="assets/tech/rest-apis.svg" height="40" alt="REST APIs — official documentation"></a>
-<a href="https://docs.trychroma.com/"><img src="assets/tech/chromadb.svg" height="40" alt="ChromaDB — official documentation"></a>
-</p>
-
-<img src="assets/tech/cat-llm-platforms.svg" width="100%" alt="LLM PLATFORMS">
-
-<p>
-<a href="https://ai.google.dev/gemini-api/docs"><img src="assets/tech/google-gemini.svg" height="40" alt="Google Gemini — official documentation"></a>
-<a href="https://ollama.com/"><img src="assets/tech/ollama.svg" height="40" alt="Ollama — official documentation"></a>
-<a href="https://console.groq.com/docs"><img src="assets/tech/groq.svg" height="40" alt="Groq — official documentation"></a>
-<a href="https://openrouter.ai/docs"><img src="assets/tech/openrouter.svg" height="40" alt="OpenRouter — official documentation"></a>
-</p>
-
-<img src="assets/tech/cat-evaluation-mlops.svg" width="100%" alt="EVALUATION &amp; MLOPS">
-
-<p>
-<a href="https://deepeval.com/docs/metrics-introduction"><img src="assets/tech/deepeval.svg" height="40" alt="DeepEval — official documentation"></a>
-<a href="https://mlflow.org/docs/latest/"><img src="assets/tech/mlflow.svg" height="40" alt="MLflow — official documentation"></a>
-</p>
-
-<img src="assets/tech/cat-developer-tools.svg" width="100%" alt="DEVELOPER TOOLS">
-
-<p>
-<a href="https://git-scm.com/docs"><img src="assets/tech/git.svg" height="40" alt="Git — official documentation"></a>
-<a href="https://docs.github.com/"><img src="assets/tech/github.svg" height="40" alt="GitHub — official documentation"></a>
-<a href="https://docs.pytest.org/"><img src="assets/tech/pytest.svg" height="40" alt="pytest — official documentation"></a>
-<a href="https://docs.astral.sh/uv/"><img src="assets/tech/uv.svg" height="40" alt="uv — official documentation"></a>
-</p>
 
 <p><a href="https://github.com/kushyadav48"><img src="assets/footer.svg" width="100%" alt="GitHub @kushyadav48"></a></p>

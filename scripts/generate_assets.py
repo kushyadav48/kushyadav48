@@ -2,7 +2,7 @@
 """Generate the monochrome GitHub profile dashboard.
 
 Fetches live public GitHub data for kushyadav48 and writes:
-  - assets/*.svg, assets/repos/*.svg, assets/tech/*.svg, assets/headings/*.svg
+  - assets/*.svg, assets/repos/*.svg, assets/headings/*.svg
   - assets/icons/*.svg
   - assets/aeroplane-grid.gif (built from real contribution levels)
   - README.md
@@ -76,80 +76,8 @@ WHITE = "#FFFFFF"
 SANS = "'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif"
 MONO = "'Cascadia Mono', 'Consolas', 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', monospace"
 
-# ---------------------------------------------------------------------------
-# Tech stack categories: (label, icon key, docs url)
-# icon key = simple-icons file name in scripts/icons, or "g:<glyph>"
-# ---------------------------------------------------------------------------
-CATEGORIES = [
-    ("LANGUAGES", [
-        ("Python", "python", "https://docs.python.org/3/"),
-        ("C", "c", "https://en.cppreference.com/w/c"),
-        ("JavaScript", "javascript", "https://developer.mozilla.org/en-US/docs/Web/JavaScript"),
-    ]),
-    ("AI / MACHINE LEARNING", [
-        ("Machine Learning", "g:ml", "https://scikit-learn.org/stable/"),
-        ("Deep Learning", "g:dl", "https://pytorch.org/tutorials/"),
-        ("NLP", "g:nlp", "https://huggingface.co/docs/transformers"),
-        ("Model Fine-Tuning", "g:finetune", "https://huggingface.co/docs/peft"),
-        ("Embeddings", "g:embeddings", "https://platform.openai.com/docs/guides/embeddings"),
-        ("Model Evaluation", "g:eval", "https://huggingface.co/docs/evaluate"),
-    ]),
-    ("GENERATIVE AI", [
-        ("LLMs", "g:llm", "https://huggingface.co/docs/transformers"),
-        ("RAG", "g:rag", "https://docs.langchain.com/oss/python/langchain/rag"),
-        ("Prompt Engineering", "g:prompt", "https://platform.openai.com/docs/guides/prompt-engineering"),
-        ("LangChain", "langchain", "https://python.langchain.com/docs/introduction/"),
-        ("LangGraph", "langgraph", "https://langchain-ai.github.io/langgraph/"),
-    ]),
-    ("AGENTIC AI", [
-        ("CrewAI", "crewai", "https://docs.crewai.com/"),
-        ("Multi-Agent Systems", "g:multiagent", "https://docs.crewai.com/concepts/agents"),
-        ("Deterministic Routing", "g:routing", "https://langchain-ai.github.io/langgraph/concepts/why-langgraph/"),
-        ("Tool Calling", "g:tool", "https://docs.langchain.com/oss/python/langchain/tools"),
-        ("Agent Evaluation", "g:agenteval", "https://deepeval.com/docs/metrics-introduction"),
-    ]),
-    ("BACKEND & FRAMEWORKS", [
-        ("FastAPI", "fastapi", "https://fastapi.tiangolo.com/"),
-        ("REST APIs", "g:rest", "https://developer.mozilla.org/en-US/docs/Glossary/REST"),
-        ("ChromaDB", "g:chroma", "https://docs.trychroma.com/"),
-    ]),
-    ("LLM PLATFORMS", [
-        ("Google Gemini", "googlegemini", "https://ai.google.dev/gemini-api/docs"),
-        ("Ollama", "ollama", "https://ollama.com/"),
-        ("Groq", "g:groq", "https://console.groq.com/docs"),
-        ("OpenRouter", "openrouter", "https://openrouter.ai/docs"),
-    ]),
-    ("EVALUATION & MLOPS", [
-        ("DeepEval", "g:deepeval", "https://deepeval.com/docs/metrics-introduction"),
-        ("MLflow", "mlflow", "https://mlflow.org/docs/latest/"),
-    ]),
-    ("DEVELOPER TOOLS", [
-        ("Git", "git", "https://git-scm.com/docs"),
-        ("GitHub", "github", "https://docs.github.com/"),
-        ("pytest", "pytest", "https://docs.pytest.org/"),
-        ("uv", "uv", "https://docs.astral.sh/uv/"),
-    ]),
-]
-
 # Custom monochrome glyphs (24x24 viewBox, stroke style)
 GLYPHS = {
-    "ml": '<circle cx="5" cy="17" r="2.2"/><circle cx="12" cy="6.5" r="2.2"/><circle cx="19" cy="15" r="2.2"/><path d="M6.8 15.6 10.4 8.4M13.6 8.2l4 5M7 17.4l9.6-1.8"/>',
-    "dl": '<path d="M12 3 21 8l-9 5-9-5 9-5Z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/>',
-    "nlp": '<rect x="4" y="4" width="16" height="12" rx="2"/><path d="M8 17v3l4-3M7.5 8.5h9M7.5 12h6"/>',
-    "finetune": '<path d="M3 7h18M3 12h18M3 17h18"/><circle cx="9" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="7" cy="17" r="2"/>',
-    "embeddings": '<circle cx="4" cy="7" r="1.6"/><circle cx="19" cy="14.5" r="1.6"/><circle cx="15" cy="5" r="1.6"/><circle cx="8" cy="17.5" r="1.6"/><path d="M5.3 7.6l12.4 6.1M9.2 16.2l5-9.9"/>',
-    "eval": '<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-7"/><circle cx="12" cy="17" r="1.4"/>',
-    "llm": '<rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 10.5h5M9.5 14h3.5M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
-    "rag": '<ellipse cx="10.5" cy="6" rx="6" ry="2.4"/><path d="M4.5 6v9c0 1.3 2.7 2.4 6 2.4M16.5 6v4"/><circle cx="17" cy="16" r="3"/><path d="M19.2 18.2 21 20"/>',
-    "prompt": '<path d="M5 7l5 5-5 5M12.5 17h6.5"/>',
-    "multiagent": '<circle cx="12" cy="12" r="2.4"/><circle cx="5" cy="5" r="1.8"/><circle cx="19" cy="5" r="1.8"/><circle cx="12" cy="20" r="1.8"/><path d="M6.2 6.2l4 4M17.8 6.2l-4 4M12 14.4V18.2"/>',
-    "routing": '<path d="M3 12h6l5-5h5M9 12l5 5h5"/><path d="M16.5 4.5 19 7l-2.5 2.5M16.5 14.5 19 17l-2.5 2.5"/>',
-    "tool": '<path d="M14.5 3.5a5 5 0 0 0-4.7 6.8L3.8 16.3V20h3.7l6-6a5 5 0 0 0 6.8-4.7l-3 3-2.6-2.6Z"/>',
-    "agenteval": '<path d="M12 3l7 3v5c0 4.2-2.9 7.2-7 9-4.1-1.8-7-4.8-7-9V6l7-3Z"/><path d="M9 12l2.2 2.2L15.2 10"/>',
-    "rest": '<path d="M9 4c-2 0-2.2 2-2.2 4s-.5 3-2.3 4c1.8 1 2.3 2 2.3 4s.2 4 2.2 4M15 4c2 0 2.2 2 2.2 4s.5 3 2.3 4c-1.8 1-2.3 2-2.3 4s-.2 4-2.2 4"/><circle cx="12" cy="12" r="1" fill="#D0D0D0"/>',
-    "chroma": '<circle cx="7" cy="7" r="2.6" fill="#D0D0D0" stroke="none"/><circle cx="15.5" cy="6" r="2" fill="#D0D0D0" stroke="none"/><circle cx="18" cy="14.5" r="2.6" fill="#D0D0D0" stroke="none"/><circle cx="9.5" cy="17.5" r="2.1" fill="#D0D0D0" stroke="none"/><circle cx="5.5" cy="14" r="1.5" fill="#D0D0D0" stroke="none"/>',
-    "groq": '<circle cx="12" cy="12" r="9"/><path d="M13 6.5 7.8 13.4h4.1L11 18.5l5.2-6.9h-4.1l.9-5.1Z" fill="#D0D0D0" stroke="none"/>',
-    "deepeval": '<path d="M12 3l7.5 4.5v9L12 21l-7.5-4.5v-9L12 3Z"/><path d="M9 12l2.2 2.2L15.3 10"/>',
     "star": '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.2 1 5.9L12 17l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8L12 3.5Z"/>',
     "grid": '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" fill="#D0D0D0" stroke="none"/>',
     "repo": '<path d="M5.5 4.5A2 2 0 0 1 7.5 2.5h11v16h-11a2 2 0 0 0-2 2v-16Z"/><path d="M5.5 18.5a2 2 0 0 1 2-2h11"/><path d="M9.5 6.5h5"/>',
@@ -337,11 +265,6 @@ def build_profile_card(avatar_path: Path) -> str:
     body.append(f'<rect x="10" y="10" width="{w-20}" height="{h-20}" rx="12" fill="none" stroke="#1D1D1D" stroke-width="1"/>')
     body.append(f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="18" fill="url(#halo)"/>')
     body.append(circuit_lines(11, w, h, count=6, color="#1F1F1F"))
-    # corner brackets
-    for bx, by, sx, sy in [(22, 22, 1, 1), (w - 22, 22, -1, 1), (22, h - 22, 1, -1), (w - 22, h - 22, -1, -1)]:
-        body.append(
-            f'<path d="M{bx} {by + sy * 26} V{by} H{bx + sx * 26}" fill="none" stroke="{SILVER}" stroke-width="1.6" opacity="0.8"/>'
-        )
     # avatar frame
     body.append(f'<rect x="52" y="82" width="184" height="184" rx="26" fill="none" stroke="{GRAPHITE}" stroke-width="1"/>')
     body.append(f'<rect x="62" y="92" width="164" height="164" rx="20" fill="{CHARCOAL}"/>')
@@ -354,7 +277,7 @@ def build_profile_card(avatar_path: Path) -> str:
     body.append(f'<line x1="276" y1="70" x2="276" y2="286" stroke="{GRAPHITE}" stroke-width="1"/>')
     # text block
     x = 304
-    body.append(text(x, 84, "// PROFILE_IDENTITY", 13, SLATE, 500, mono=True, spacing=2.4))
+    body.append(text(x, 84, "PROFILE IDENTITY", 13, SLATE, 500, mono=True, spacing=2.4))
     body.append(text(x, 150, NAME, 56, WHITE, 700, spacing=-0.5))
     body.append(text(x, 188, f"@{USER}", 21, SILVER, 500, mono=True, spacing=0.6))
     # small tag next to handle
@@ -366,7 +289,7 @@ def build_profile_card(avatar_path: Path) -> str:
     wrap = textwrap.wrap(ABOUT, width=100)
     for i, line in enumerate(wrap[:2]):
         body.append(text(x, 266 + i * 25, line, 16, SILVER, 400))
-    body.append(text(x, 324, "FUTURISTIC PROFILE DASHBOARD // MONOCHROME EDITION", 10.5, "#4A4A4A", 500, mono=True, spacing=1.8))
+    body.append(text(x, 324, "FUTURISTIC PROFILE DASHBOARD · MONOCHROME EDITION", 10.5, "#4A4A4A", 500, mono=True, spacing=1.8))
     # decorative social glyphs (visual only; banner itself links to GitHub)
     for i, icon in enumerate(["linkedin", "github"]):
         cx = 1112 - i * 44
@@ -428,7 +351,7 @@ def build_repo_card(repo: dict, index: int, summary: str) -> str:
         f'<rect x="14" y="14" width="{w-28}" height="{h-28}" rx="9" fill="none" stroke="#1C1C1C" stroke-width="1"/>',
         glyph_group("g:repo", 26, 24, 21, SILVER, 1.6),
         text(56, 42, repo["name"], 22, WHITE, 700, spacing=-0.2),
-        text(w - 26, 40, f"0{index + 1} / PINNED", 10.5, "#4A4A4A", 500, anchor="end", mono=True, spacing=1.6),
+        text(w - 26, 40, f"0{index + 1} · PINNED", 10.5, "#4A4A4A", 500, anchor="end", mono=True, spacing=1.6),
         text(26, 62, f"{USER} /", 11.5, SLATE, 400, mono=True),
     ]
     for i, line in enumerate(lines[:2]):
@@ -460,7 +383,7 @@ def build_explore_card() -> str:
         f'<line x1="26" y1="140" x2="{w-26}" y2="140" stroke="{GRAPHITE}" stroke-width="1"/>',
         text(26, 168, f"github.com/{USER}?tab=repositories", 13, LIGHT, 500, mono=True),
         text(w - 26, 168, "VISIT ↗", 11, SILVER, 600, anchor="end", mono=True, spacing=1.4),
-        text(26, 195, "EXTERNAL_LINK // REPOSITORIES", 9, "#444444", 500, mono=True, spacing=1.6),
+        text(26, 195, "EXTERNAL LINK · REPOSITORIES", 9, "#444444", 500, mono=True, spacing=1.6),
     ]
     return svg_doc(w, h, "".join(body), defs, "Explore more repositories on GitHub")
 
@@ -472,7 +395,7 @@ def build_stats_svg(user: dict, stars: int, contributions: int, repo_count: int,
         f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="16" fill="url(#sp)" stroke="{BORDER}" stroke-width="1.2"/>',
         text(34, 46, "Profile Signal", 26, WHITE, 700, spacing=-0.2),
         text(34, 68, "Live GitHub stats", 13.5, SLATE, 400, mono=True, spacing=0.8),
-        text(w - 34, 44, f"UPDATED // {updated}", 11, "#555555", 500, anchor="end", mono=True, spacing=1.6),
+        text(w - 34, 44, f"UPDATED · {updated}", 11, "#555555", 500, anchor="end", mono=True, spacing=1.6),
     ]
     cards = [
         ("STARS", stars, "g:star", "across public repositories", min(1.0, stars / 10)),
@@ -493,41 +416,16 @@ def build_stats_svg(user: dict, stars: int, contributions: int, repo_count: int,
             f'<rect x="{x+20}" y="{y0+96}" width="{max(3, round((cw-40) * ratio))}" height="3" rx="1.5" fill="{SILVER}"/>',
             text(x + 20, y0 + 118, sub, 11, "#5C5C5C", 400),
         ]
-    body.append(text(34, h - 14, "SOURCE // GitHub REST API + public contribution calendar", 10, "#444444", 500, mono=True, spacing=1.2))
+    body.append(text(34, h - 14, "SOURCE · GitHub REST API + public contribution calendar", 10, "#444444", 500, mono=True, spacing=1.2))
     body.append(text(w - 34, h - 14, "MONOCHROME TELEMETRY", 10, "#444444", 500, anchor="end", mono=True, spacing=1.6))
     return svg_doc(w, h, "".join(body), defs, "Profile Signal statistics")
-
-
-def build_category_strip(index: int, title: str, count: int) -> str:
-    w, h = 1200, 46
-    body = [
-        f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="10" fill="{CHARCOAL}" stroke="#2A2A2A" stroke-width="1"/>',
-        text(18, 28, f"0{index}", 11, SLATE, 500, mono=True, spacing=1.6),
-        f'<line x1="44" y1="13" x2="44" y2="33" stroke="{BORDER}" stroke-width="1"/>',
-        text(58, 29, title, 16, WHITE, 700, mono=True, spacing=1.8),
-        text(w - 20, 28, f"{count:02d} ITEMS", 10.5, SLATE, 500, anchor="end", mono=True, spacing=1.6),
-        f'<circle cx="58" cy="36" r="1.6" fill="{SILVER}"/>',
-    ]
-    return svg_doc(w, h, "".join(body), "", title)
 
 
 def slugify(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
-def build_tech_badge(label: str, icon: str) -> tuple[str, int]:
-    h = 46
-    font = 14.5
-    text_w = sum(1 if ch in "ilI.,:;'|" else 1.12 if ch in "mwMW" else 0.62 for ch in label) * font
-    w = int(44 + text_w + 18 + 0.999)
-    defs = f'<linearGradient id="tb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#191919"/><stop offset="1" stop-color="{CHARCOAL}"/></linearGradient>'
-    body = [
-        f'<rect x="0.6" y="0.6" width="{w-1.2}" height="{h-1.2}" rx="9" fill="url(#tb)" stroke="{BORDER}" stroke-width="1.1"/>',
-        glyph_group(icon, 14, 12.5, 21, LIGHT, 1.6),
-        text(44, 28.5, label, font, "#EDEDED", 600),
-        f'<rect x="6" y="6" width="4" height="4" fill="{SILVER}" opacity="0.55"/>',
-    ]
-    return svg_doc(w, h, "".join(body), defs, label), w
+
 
 
 def build_pill(label: str, icon: str, url: str, alt: str) -> str:
@@ -552,8 +450,8 @@ def build_footer() -> str:
         glyph_group("github", 494, 20, 22, SILVER),
         text(526, 38, f"GitHub @{USER}", 18, WHITE, 600, spacing=0.2),
         text(w // 2, 62, f"github.com/{USER}", 12, SLATE, 500, anchor="middle", mono=True, spacing=1.4),
-        text(34, 44, "PROFILE // END", 10, "#444444", 500, mono=True, spacing=1.6),
-        text(w - 34, 44, "END // 007", 10, "#444444", 500, anchor="end", mono=True, spacing=1.6),
+        text(34, 44, "PROFILE · END", 10, "#444444", 500, mono=True, spacing=1.6),
+        text(w - 34, 44, "END · 007", 10, "#444444", 500, anchor="end", mono=True, spacing=1.6),
     ]
     return svg_doc(w, h, "".join(body), defs, f"GitHub @{USER}")
 
@@ -562,7 +460,8 @@ def build_footer() -> str:
 # Aeroplane contribution-grid GIF
 # ---------------------------------------------------------------------------
 WEEKDAY_ORDER = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
-LEVEL_COLORS = ["#131313", "#3D3D3D", "#6B6B6B", "#A2A2A2", "#EEEEEE"]
+# Original GitHub contribution greens (dark theme)
+LEVEL_COLORS = ["#161B22", "#0E4429", "#006D32", "#26A641", "#39D353"]
 
 
 def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
@@ -651,8 +550,9 @@ def _make_plane(size: int = 48) -> tuple[Image.Image, Image.Image]:
 
 
 def build_contribution_grid(contrib: dict, profile: dict, updated: str) -> Path:
-    """Render a looping monochrome aeroplane GIF over the real contribution grid."""
-    W, H = 1200, 344
+    """Render a looping GIF: an aeroplane flies over the real contribution grid
+    and fires a shot at every day that has commits. Cells use GitHub green."""
+    W, H = 1200, 392
     out_path = ASSETS / "aeroplane-grid.gif"
 
     # Layout contribution days onto a Sunday-first 53 x 7 grid
@@ -678,7 +578,7 @@ def build_contribution_grid(contrib: dict, profile: dict, updated: str) -> Path:
     grid_w = cols * pitch - (pitch - cell)
     grid_h = rows * pitch - (pitch - cell)
     gx = (W - grid_w) // 2  # 68
-    gy = 122
+    gy = 156
 
     f_title = _load_font(23, True)
     f_small = _load_font(12, False)
@@ -693,11 +593,11 @@ def build_contribution_grid(contrib: dict, profile: dict, updated: str) -> Path:
     d.rounded_rectangle([10, 10, W - 11, H - 11], radius=11, outline=(24, 24, 24, 255), width=1)
 
     # header
-    d.text((56, 30), "CONTRIBUTION_GRID", font=f_title, fill=(255, 255, 255, 255))
-    d.text((56, 66), "PUBLIC CONTRIBUTION CALENDAR  //  REAL DATA", font=f_small, fill=(102, 102, 102, 255))
-    d.text((W - 56, 36), "LAST 12 MONTHS", font=f_small_b, fill=(166, 166, 166, 255), anchor="ra")
-    d.text((W - 56, 62), f"{dates[0]}  →  {dates[-1]}", font=f_small, fill=(102, 102, 102, 255), anchor="ra")
-    d.line([(56, 100), (W - 56, 100)], fill=(34, 34, 34, 255), width=1)
+    d.text((56, 28), "CONTRIBUTION_GRID", font=f_title, fill=(255, 255, 255, 255))
+    d.text((56, 64), "PUBLIC CONTRIBUTION CALENDAR · REAL DATA", font=f_small, fill=(102, 102, 102, 255))
+    d.text((W - 56, 34), "LAST 12 MONTHS", font=f_small_b, fill=(166, 166, 166, 255), anchor="ra")
+    d.text((W - 56, 60), f"{dates[0]}  →  {dates[-1]}", font=f_small, fill=(102, 102, 102, 255), anchor="ra")
+    d.line([(56, 96), (W - 56, 96)], fill=(34, 34, 34, 255), width=1)
 
     # grid panel backdrop for contrast
     d.rounded_rectangle([gx - 18, gy - 16, gx + grid_w + 18, gy + grid_h + 16], radius=12, fill=(10, 10, 10, 255), outline=(28, 28, 28, 255), width=1)
@@ -715,7 +615,7 @@ def build_contribution_grid(contrib: dict, profile: dict, updated: str) -> Path:
     d.line([(gx + grid_w + 18, gy + grid_h + 8), (gx + grid_w + 10, gy + grid_h + 8), (gx + grid_w + 10, gy + grid_h + 16)], fill=(51, 51, 51, 255), width=1)
 
     # legend + footer
-    ly = 288
+    ly = 330
     d.text((56, ly), "LESS", font=f_small, fill=(102, 102, 102, 255))
     lx = 100
     for i, col in enumerate(LEVEL_COLORS):
@@ -723,102 +623,92 @@ def build_contribution_grid(contrib: dict, profile: dict, updated: str) -> Path:
         d.rounded_rectangle([lx + i * 19, ly - 2, lx + i * 19 + 12, ly + 10], radius=2, fill=rgb + (255,))
     d.text((lx + 5 * 19 + 4, ly), "MORE", font=f_small, fill=(102, 102, 102, 255))
     d.text((W - 56, ly), f"{total} CONTRIBUTIONS  ·  {active_days} ACTIVE DAYS  ·  {repo_count} PUBLIC REPOS", font=f_small, fill=(102, 102, 102, 255), anchor="ra")
-    d.line([(56, 318), (W - 56, 318)], fill=(34, 34, 34, 255), width=1)
-    d.text((56, H - 20), "ACTIVITY MATRIX // MONOCHROME ARCADE", font=_load_font(10, False), fill=(68, 68, 68, 255))
-    d.text((W - 56, H - 20), f"UPDATED {updated}", font=_load_font(10, False), fill=(68, 68, 68, 255), anchor="ra")
+    d.line([(56, 354), (W - 56, 354)], fill=(34, 34, 34, 255), width=1)
+    d.text((56, H - 18), "ACTIVITY MATRIX · REAL COMMIT DATA", font=_load_font(10, False), fill=(68, 68, 68, 255))
+    d.text((W - 56, H - 18), f"UPDATED {updated}", font=_load_font(10, False), fill=(68, 68, 68, 255), anchor="ra")
 
     # pre-render plane
-    P = 48
+    P = 42
     plane_img, plane_glow = _make_plane(P)
-
-    # deterministic particle field inside the grid region
-    rng = random.Random(48)
-    particles = [
-        (rng.uniform(gx - 10, gx + grid_w + 10), rng.uniform(gy - 6, gy + grid_h + 6),
-         rng.uniform(0.15, 0.5), rng.uniform(0, math.tau), rng.uniform(1.0, 2.0))
-        for _ in range(22)
-    ]
+    y_plane = 120.0
 
     # frames
-    NF = 72
-    period_s = 4.32
+    NF = 96
+    period_s = 4.8
+    span = W + 140
 
-    def plane_pos(f: float) -> tuple[float, float, float]:
+    def plane_pos(f: float) -> tuple[float, float]:
         u = (f / NF) % 1.0
-        x = -70 + (W + 140) * u
-        y = gy + grid_h / 2 + 38 * math.sin(math.tau * 2 * u + 0.6)
-        # velocity in px per frame for heading
-        du = 1.0 / NF
-        dx = (W + 140) * du
-        dy = 38 * (math.sin(math.tau * 2 * (u + du) + 0.6) - math.sin(math.tau * 2 * u + 0.6))
-        return x, y, math.degrees(math.atan2(dy, dx))
+        return -70 + span * u, y_plane
 
-    def plane_pos_unwrapped(f: float) -> tuple[float, float]:
-        u = f / NF
-        x = -70 + (W + 140) * u
-        y = gy + grid_h / 2 + 38 * math.sin(math.tau * 2 * u + 0.6)
-        return x, y
+    # One shot per day that has commits. The plane fires when it passes the
+    # column of that day.
+    shots: list[tuple[float, float, float, int]] = []
+    for r in range(rows):
+        for c in range(cols):
+            lvl = grid[r][c]
+            if lvl <= 0:
+                continue
+            cx = gx + c * pitch + (cell - 1) / 2
+            cy = gy + r * pitch + (cell - 1) / 2
+            fire_frame = ((cx + 70) / span) * NF
+            shots.append((fire_frame, cx, cy, lvl))
 
+    T_BULLET = 5
+    T_IMPACT = 7
     frames = []
     for f in range(NF):
         frame = base.copy()
         overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         od = ImageDraw.Draw(overlay)
 
-        # twinkle the brightest active cells
-        for r in range(rows):
-            for c in range(cols):
-                lvl = grid[r][c]
-                if lvl >= 3:
-                    phase = (r * 7 + c * 13) * 0.7
-                    a = int(38 + 38 * math.sin(math.tau * f / NF * 3 + phase))
-                    if a > 4:
-                        x = gx + c * pitch
-                        y = gy + r * pitch
-                        od.rounded_rectangle([x, y, x + cell - 1, y + cell - 1], radius=3, fill=(255, 255, 255, a))
-        # drifting dust particles
-        for (px, py, spd, phase, psize) in particles:
-            yy = gy + ((py - gy - spd * f) % (grid_h + 12)) - 6
-            xx = px + 4 * math.sin(phase + f * 0.12)
-            alpha = int(28 + 40 * (0.5 + 0.5 * math.sin(phase * 2 + f * 0.35)))
-            rr = psize
-            od.ellipse([xx - rr, yy - rr, xx + rr, yy + rr], fill=(230, 230, 230, alpha))
-
-        # plane trail (previous frames, only while the plane has not wrapped)
-        px, py, ang = plane_pos(f)
-        for k in range(1, 15):
-            bx, by = plane_pos_unwrapped(f - k)
-            if bx < -20:
+        # soft grey trail behind the plane (in the lane above the grid)
+        px, py = plane_pos(f)
+        for k in range(1, 18):
+            bx, _by = plane_pos(f - k)
+            if bx < -30:
                 continue
-            t = 1 - k / 15
-            alpha = int(85 * (t ** 2.2))
-            rad = 1.0 + 2.0 * t
-            # slight offset for wing-tip style twin trail
-            od.ellipse([bx - rad, by - rad, bx + rad, by + rad], fill=(205, 205, 205, alpha))
-            if k <= 6:
-                od.ellipse([bx - rad * 0.6, by - 5 - rad * 0.6, bx + rad * 0.6, by - 5 + rad * 0.6], fill=(190, 190, 190, alpha // 2))
-                od.ellipse([bx - rad * 0.6, by + 5 - rad * 0.6, bx + rad * 0.6, by + 5 + rad * 0.6], fill=(190, 190, 190, alpha // 2))
-        # faint light pool under the plane
-        od.ellipse([px - 54, py - 20, px + 54, py + 20], fill=(160, 160, 160, 14))
+            t = 1 - k / 18
+            alpha = int(70 * (t ** 2.2))
+            rad = 1.0 + 2.2 * t
+            od.ellipse([bx - rad, py - rad, bx + rad, py + rad], fill=(200, 200, 200, alpha))
+
+        # shots: tracer from the plane down to the commit day, then impact
+        for fire_frame, cx, cy, lvl in shots:
+            df = (f - fire_frame) % NF
+            if df <= T_BULLET:
+                ty = y_plane + (df / T_BULLET) * (cy - y_plane)
+                od.line([(cx, y_plane + 2), (cx, ty)], fill=(120, 230, 150, 110), width=2)
+                rad = 4.0 if lvl >= 3 else 3.2
+                od.ellipse([cx - rad * 1.9, ty - rad * 1.9, cx + rad * 1.9, ty + rad * 1.9], fill=(57, 211, 83, 95))
+                od.ellipse([cx - rad, ty - rad, cx + rad, ty + rad], fill=(236, 255, 242, 255))
+            elif df <= T_BULLET + T_IMPACT:
+                p = (df - T_BULLET) / T_IMPACT
+                a = int(235 * (1 - p) ** 1.4)
+                rad = 3 + 11 * p
+                od.ellipse([cx - rad, cy - rad, cx + rad, cy + rad], outline=(130, 255, 160, a), width=2)
+                if p < 0.35:
+                    half = (cell - 1) / 2
+                    od.rounded_rectangle(
+                        [cx - half, cy - half, cx + half, cy + half], radius=3,
+                        fill=(225, 255, 235, int(190 * (1 - p / 0.35))),
+                    )
 
         frame = Image.alpha_composite(frame, overlay)
 
-        # paste glow + rotated plane
-        rot_plane = plane_img.rotate(-ang, resample=Image.BICUBIC, center=(P / 2, P / 2))
-        rot_glow = plane_glow.rotate(-ang, resample=Image.BICUBIC, center=(P / 2, P / 2))
-        # skip drawing when fully outside
+        # paste plane glow + plane
         ox, oy = int(round(px - P / 2)), int(round(py - P / 2))
         if -P < ox < W + P and -P < oy < H + P:
-            frame.alpha_composite(rot_glow, (ox, oy))
-            frame.alpha_composite(rot_plane, (ox, oy))
+            frame.alpha_composite(plane_glow, (ox, oy))
+            frame.alpha_composite(plane_img, (ox, oy))
 
         frames.append(frame.convert("RGB"))
 
-    # quantize to grayscale palette for small, clean GIF
-    pal_frames = []
-    for fr in frames:
-        gray = fr.convert("L")
-        pal_frames.append(gray.quantize(colors=16, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE))
+    # adaptive palette keeps the GitHub greens and the grey panel clean
+    pal_frames = [
+        fr.quantize(colors=48, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+        for fr in frames
+    ]
     pal_frames[0].save(
         out_path,
         save_all=True,
@@ -854,27 +744,16 @@ def build_readme(pinned: list[dict], summaries: dict[str, str]) -> str:
     cards = [r for r in pinned[:3]]
     for r in cards:
         slug = slugify(r["name"])
-        a(f'<p><a href="{esc(r["html_url"])}"><img src="assets/repos/{slug}.svg" width="100%" alt="{esc(r["name"])} — {esc(r.get("language") or "Repository")} repository"></a></p>')
+        a(f'<p align="center"><a href="{esc(r["html_url"])}"><img src="assets/repos/{slug}.svg" width="460" alt="{esc(r["name"])} — {esc(r.get("language") or "Repository")} repository"></a></p>')
         a("")
-    a('<p><a href="https://github.com/kushyadav48?tab=repositories"><img src="assets/repos/explore.svg" width="100%" alt="More repositories on GitHub"></a></p>')
+    a('<p align="center"><a href="https://github.com/kushyadav48?tab=repositories"><img src="assets/repos/explore.svg" width="460" alt="More repositories on GitHub"></a></p>')
     a("")
     a('<img src="assets/headings/activity.svg" width="100%" alt="ACTIVITY_MATRIX">')
     a("")
-    a('<img src="assets/aeroplane-grid.gif" width="100%" alt="Animated silver aeroplane flying over a real monochrome GitHub contribution grid">')
+    a('<img src="assets/aeroplane-grid.gif" width="100%" alt="Animated aeroplane flying over the real green GitHub contribution grid and firing at days with commits">')
     a("")
     a('<img src="assets/stats.svg" width="100%" alt="Profile Signal — Stars, Contributions, Repositories and Followers">')
     a("")
-    a('<img src="assets/headings/tech.svg" width="100%" alt="TECH_STACK">')
-    a("")
-    for i, (title, items) in enumerate(CATEGORIES):
-        cat_slug = slugify(title)
-        a(f'<img src="assets/tech/cat-{cat_slug}.svg" width="100%" alt="{esc(title)}">')
-        a("")
-        a("<p>")
-        for label, icon, url in items:
-            a(f'<a href="{esc(url)}"><img src="assets/tech/{slugify(label)}.svg" height="40" alt="{esc(label)} — official documentation"></a>')
-        a("</p>")
-        a("")
     a('<p><a href="https://github.com/kushyadav48"><img src="assets/footer.svg" width="100%" alt="GitHub @kushyadav48"></a></p>')
     a("")
     return "\n".join(L)
@@ -884,7 +763,7 @@ def build_readme(pinned: list[dict], summaries: dict[str, str]) -> str:
 # Main
 # ---------------------------------------------------------------------------
 def main() -> int:
-    for folder in [ASSETS / "repos", ASSETS / "tech", ASSETS / "headings", ASSETS / "icons", DATA]:
+    for folder in [ASSETS / "repos", ASSETS / "headings", ASSETS / "icons", DATA]:
         folder.mkdir(parents=True, exist_ok=True)
 
     print("Fetching GitHub data...")
@@ -935,13 +814,10 @@ def main() -> int:
     (ASSETS / "footer.svg").write_text(build_footer(), encoding="utf-8")
 
     (ASSETS / "headings" / "projects.svg").write_text(
-        build_heading("01 /", "PROJECTS_LIVE", "Pinned repositories · live GitHub data"), encoding="utf-8"
+        build_heading("01", "PROJECTS_LIVE", "Pinned repositories · live GitHub data"), encoding="utf-8"
     )
     (ASSETS / "headings" / "activity.svg").write_text(
-        build_heading("02 /", "ACTIVITY_MATRIX", "Real contribution calendar · aeroplane sweep"), encoding="utf-8"
-    )
-    (ASSETS / "headings" / "tech.svg").write_text(
-        build_heading("03 /", "TECH_STACK", "Confirmed technologies · click a badge for docs"), encoding="utf-8"
+        build_heading("02", "ACTIVITY_MATRIX", "Real contribution calendar · aeroplane flyover"), encoding="utf-8"
     )
 
     (ASSETS / "icons" / "linkedin-pill.svg").write_text(
@@ -958,15 +834,6 @@ def main() -> int:
             build_repo_card(repo, i, summary), encoding="utf-8"
         )
     (ASSETS / "repos" / "explore.svg").write_text(build_explore_card(), encoding="utf-8")
-
-    for i, (title, items) in enumerate(CATEGORIES):
-        cat_slug = slugify(title)
-        (ASSETS / "tech" / f"cat-{cat_slug}.svg").write_text(
-            build_category_strip(i + 1, title, len(items)), encoding="utf-8"
-        )
-        for label, icon, _url in items:
-            badge, _w = build_tech_badge(label, icon)
-            (ASSETS / "tech" / f"{slugify(label)}.svg").write_text(badge, encoding="utf-8")
 
     print("Rendering aeroplane contribution grid GIF...")
     gif_path = build_contribution_grid(contrib, {"public_repo_count": public_repo_count}, updated)

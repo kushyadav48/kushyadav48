@@ -1,0 +1,54 @@
+name: Update profile dashboard
+
+on:
+  schedule:
+    # Daily at 04:17 UTC
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/generate_assets.py"
+      - "scripts/icons/**"
+      - "requirements.txt"
+      - ".github/workflows/update-profile.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile-dashboard
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out profile repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install generator dependency
+        run: pip install -r requirements.txt
+
+      - name: Generate dashboard assets and README
+        env:
+          # Built-in token, used only to raise the GitHub API rate limit.
+          # It is not written into any file.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/generate_assets.py
+
+      - name: Commit refreshed assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets data
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: refresh generated profile dashboard"
+            git push
+          fi

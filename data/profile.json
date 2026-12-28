@@ -1,0 +1,107 @@
+{
+  "login": "kushyadav48",
+  "name": "Kush Yadav",
+  "avatar_url": "https://avatars.githubusercontent.com/u/199627048?v=4",
+  "public_repos": 9,
+  "followers": 0,
+  "total_stars": 0,
+  "pinned": [
+    "Neural-Pilot",
+    "Multi-agent-deep-researcher",
+    "agentic_quant_lab"
+  ],
+  "contributions_total": 117,
+  "fetched_at": "2026-12-28T11:21:11Z",
+  "repos": [
+    {
+      "name": "Neural-Pilot",
+      "html_url": "https://github.com/kushyadav48/Neural-Pilot",
+      "description": null,
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-12-25T07:09:46Z",
+      "fork": false
+    },
+    {
+      "name": "agentic_quant_lab",
+      "html_url": "https://github.com/kushyadav48/agentic_quant_lab",
+      "description": "_",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-10-13T11:08:00Z",
+      "fork": false
+    },
+    {
+      "name": "Multi-agent-deep-researcher",
+      "html_url": "https://github.com/kushyadav48/Multi-agent-deep-researcher",
+      "description": null,
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-12-15T20:34:36Z",
+      "fork": false
+    },
+    {
+      "name": "ml-project",
+      "html_url": "https://github.com/kushyadav48/ml-project",
+      "description": null,
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-08-04T12:44:41Z",
+      "fork": false
+    },
+    {
+      "name": "swiggy-top3-recco",
+      "html_url": "https://github.com/kushyadav48/swiggy-top3-recco",
+      "description": null,
+      "language": "Makefile",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-07-21T15:40:38Z",
+      "fork": false
+    },
+    {
+      "name": "swiggy-top-3",
+      "html_url": "https://github.com/kushyadav48/swiggy-top-3",
+      "description": null,
+      "language": "Makefile",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-07-14T14:53:46Z",
+      "fork": false
+    },
+    {
+      "name": "mlops",
+      "html_url": "https://github.com/kushyadav48/mlops",
+      "description": "mlops",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-07-10T06:12:54Z",
+      "fork": false
+    },
+    {
+      "name": "mlopssss",
+      "html_url": "https://github.com/kushyadav48/mlopssss",
+      "description": "sssss",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-07-09T06:27:02Z",
+      "fork": false
+    },
+    {
+      "name": "multi-disease-predictor",
+      "html_url": "https://github.com/kushyadav48/multi-disease-predictor",
+      "description": null,
+      "language": "Jupyter Notebook",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-04-07T03:35:23Z",
+      "fork": false
+    }
+  ]
+}

@@ -739,15 +739,18 @@ def build_readme(pinned: list[dict], summaries: dict[str, str]) -> str:
     a('  <a href="https://github.com/kushyadav48"><img src="assets/icons/github-pill.svg" height="38" alt="GitHub — kushyadav48"></a>')
     a("</p>")
     a("")
-    a('<img src="assets/headings/projects.svg" width="100%" alt="PROJECTS_LIVE">')
+    a('<img src="assets/headings/projects.svg" width="100%" alt="PROJECTS">')
     a("")
-    cards = [r for r in pinned[:3]]
-    for r in cards:
-        slug = slugify(r["name"])
-        a(f'<p align="center"><a href="{esc(r["html_url"])}"><img src="assets/repos/{slug}.svg" width="460" alt="{esc(r["name"])} — {esc(r.get("language") or "Repository")} repository"></a></p>')
+    # Two cards per row: each pinned project sits beside the next card, and the
+    # "More on GitHub" card fills the last slot.
+    cards = [
+        f'<a href="{esc(r["html_url"])}"><img src="assets/repos/{slugify(r["name"])}.svg" width="48%" alt="{esc(r["name"])} — {esc(r.get("language") or "Repository")} repository"></a>'
+        for r in pinned[:3]
+    ]
+    cards.append('<a href="https://github.com/kushyadav48?tab=repositories"><img src="assets/repos/explore.svg" width="48%" alt="More repositories on GitHub"></a>')
+    for i in range(0, len(cards), 2):
+        a('<p align="center">' + " ".join(cards[i:i + 2]) + "</p>")
         a("")
-    a('<p align="center"><a href="https://github.com/kushyadav48?tab=repositories"><img src="assets/repos/explore.svg" width="460" alt="More repositories on GitHub"></a></p>')
-    a("")
     a('<img src="assets/headings/activity.svg" width="100%" alt="ACTIVITY_MATRIX">')
     a("")
     a('<img src="assets/aeroplane-grid.gif" width="100%" alt="Animated aeroplane flying over the real green GitHub contribution grid and firing at days with commits">')
@@ -814,7 +817,7 @@ def main() -> int:
     (ASSETS / "footer.svg").write_text(build_footer(), encoding="utf-8")
 
     (ASSETS / "headings" / "projects.svg").write_text(
-        build_heading("01", "PROJECTS_LIVE", "Pinned repositories · live GitHub data"), encoding="utf-8"
+        build_heading("01", "PROJECTS", "Pinned repositories · GitHub data"), encoding="utf-8"
     )
     (ASSETS / "headings" / "activity.svg").write_text(
         build_heading("02", "ACTIVITY_MATRIX", "Real contribution calendar · aeroplane flyover"), encoding="utf-8"

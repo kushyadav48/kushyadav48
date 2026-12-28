@@ -10,15 +10,11 @@
   <a href="https://github.com/kushyadav48"><img src="assets/icons/github-pill.svg" height="38" alt="GitHub — kushyadav48"></a>
 </p>
 
-<img src="assets/headings/projects.svg" width="100%" alt="PROJECTS_LIVE">
+<img src="assets/headings/projects.svg" width="100%" alt="PROJECTS">
 
-<p align="center"><a href="https://github.com/kushyadav48/Neural-Pilot"><img src="assets/repos/neural-pilot.svg" width="460" alt="Neural-Pilot — Python repository"></a></p>
+<p align="center"><a href="https://github.com/kushyadav48/Neural-Pilot"><img src="assets/repos/neural-pilot.svg" width="48%" alt="Neural-Pilot — Python repository"></a> <a href="https://github.com/kushyadav48/Multi-agent-deep-researcher"><img src="assets/repos/multi-agent-deep-researcher.svg" width="48%" alt="Multi-agent-deep-researcher — Python repository"></a></p>
 
-<p align="center"><a href="https://github.com/kushyadav48/Multi-agent-deep-researcher"><img src="assets/repos/multi-agent-deep-researcher.svg" width="460" alt="Multi-agent-deep-researcher — Python repository"></a></p>
-
-<p align="center"><a href="https://github.com/kushyadav48/agentic_quant_lab"><img src="assets/repos/agentic-quant-lab.svg" width="460" alt="agentic_quant_lab — Python repository"></a></p>
-
-<p align="center"><a href="https://github.com/kushyadav48?tab=repositories"><img src="assets/repos/explore.svg" width="460" alt="More repositories on GitHub"></a></p>
+<p align="center"><a href="https://github.com/kushyadav48/agentic_quant_lab"><img src="assets/repos/agentic-quant-lab.svg" width="48%" alt="agentic_quant_lab — Python repository"></a> <a href="https://github.com/kushyadav48?tab=repositories"><img src="assets/repos/explore.svg" width="48%" alt="More repositories on GitHub"></a></p>
 
 <img src="assets/headings/activity.svg" width="100%" alt="ACTIVITY_MATRIX">
 

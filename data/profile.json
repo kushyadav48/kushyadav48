@@ -2,17 +2,28 @@
   "login": "kushyadav48",
   "name": "Kush Yadav",
   "avatar_url": "https://avatars.githubusercontent.com/u/199627048?v=4",
-  "public_repos": 9,
+  "public_repos": 10,
   "followers": 0,
   "total_stars": 0,
   "pinned": [
     "Neural-Pilot",
     "Multi-agent-deep-researcher",
-    "agentic_quant_lab"
+    "agentic_quant_lab",
+    "kushyadav48"
   ],
-  "contributions_total": 117,
-  "fetched_at": "2026-12-28T11:21:11Z",
+  "contributions_total": 119,
+  "fetched_at": "2026-12-28T11:39:45Z",
   "repos": [
+    {
+      "name": "kushyadav48",
+      "html_url": "https://github.com/kushyadav48/kushyadav48",
+      "description": null,
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-12-28T11:39:25Z",
+      "fork": false
+    },
     {
       "name": "Neural-Pilot",
       "html_url": "https://github.com/kushyadav48/Neural-Pilot",

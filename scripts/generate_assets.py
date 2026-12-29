@@ -242,7 +242,7 @@ def fetch_avatar() -> Path:
 # Asset builders
 # ---------------------------------------------------------------------------
 def build_profile_card(avatar_path: Path) -> str:
-    w, h = 1200, 348
+    w, h = 1200, 292
     # Grayscale the avatar in memory so the card stays fully monochrome.
     av = Image.open(avatar_path).convert("RGB").convert("L").convert("RGB")
     buf = io.BytesIO()
@@ -258,7 +258,7 @@ def build_profile_card(avatar_path: Path) -> str:
     <linearGradient id="avEdge" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="{SILVER}"/><stop offset="0.5" stop-color="{BORDER}"/><stop offset="1" stop-color="{SILVER}"/>
     </linearGradient>
-    <clipPath id="avClip"><rect x="62" y="92" width="164" height="164" rx="20"/></clipPath>
+    <clipPath id="avClip"><rect x="62" y="64" width="164" height="164" rx="20"/></clipPath>
     """
     body = []
     body.append(f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="18" fill="url(#bg)" stroke="{BORDER}" stroke-width="1.5"/>')
@@ -266,46 +266,43 @@ def build_profile_card(avatar_path: Path) -> str:
     body.append(f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="18" fill="url(#halo)"/>')
     body.append(circuit_lines(11, w, h, count=6, color="#1F1F1F"))
     # avatar frame
-    body.append(f'<rect x="52" y="82" width="184" height="184" rx="26" fill="none" stroke="{GRAPHITE}" stroke-width="1"/>')
-    body.append(f'<rect x="62" y="92" width="164" height="164" rx="20" fill="{CHARCOAL}"/>')
+    body.append(f'<rect x="52" y="54" width="184" height="184" rx="26" fill="none" stroke="{GRAPHITE}" stroke-width="1"/>')
+    body.append(f'<rect x="62" y="64" width="164" height="164" rx="20" fill="{CHARCOAL}"/>')
     body.append(
-        f'<image x="62" y="92" width="164" height="164" preserveAspectRatio="xMidYMid slice" '
+        f'<image x="62" y="64" width="164" height="164" preserveAspectRatio="xMidYMid slice" '
         f'clip-path="url(#avClip)" href="data:image/png;base64,{avatar_b64}"/>'
     )
-    body.append(f'<rect x="62" y="92" width="164" height="164" rx="20" fill="none" stroke="url(#avEdge)" stroke-width="2"/>')
+    body.append(f'<rect x="62" y="64" width="164" height="164" rx="20" fill="none" stroke="url(#avEdge)" stroke-width="2"/>')
     # divider
-    body.append(f'<line x1="276" y1="70" x2="276" y2="286" stroke="{GRAPHITE}" stroke-width="1"/>')
+    body.append(f'<line x1="276" y1="44" x2="276" y2="248" stroke="{GRAPHITE}" stroke-width="1"/>')
     # text block
     x = 304
-    body.append(text(x, 84, "PROFILE IDENTITY", 13, SLATE, 500, mono=True, spacing=2.4))
-    body.append(text(x, 150, NAME, 56, WHITE, 700, spacing=-0.5))
-    body.append(text(x, 188, f"@{USER}", 21, SILVER, 500, mono=True, spacing=0.6))
+    body.append(text(x, 94, NAME, 56, WHITE, 700, spacing=-0.5))
+    body.append(text(x, 132, f"@{USER}", 21, SILVER, 500, mono=True, spacing=0.6))
     # small tag next to handle
-    body.append(f'<rect x="{x + 172}" y="170" width="132" height="25" rx="12.5" fill="{CHARCOAL}" stroke="{BORDER}" stroke-width="1"/>')
-    body.append(f'<circle cx="{x + 188}" cy="182.5" r="3.4" fill="{SILVER}"/>')
-    body.append(text(x + 198, 187, "AI / ML ENGINEER", 10.5, LIGHT, 600, mono=True, spacing=1.2))
-    body.append(text(x, 230, HEADLINE, 21.5, LIGHT, 600, spacing=0.2))
+    body.append(f'<rect x="{x + 172}" y="114" width="132" height="25" rx="12.5" fill="{CHARCOAL}" stroke="{BORDER}" stroke-width="1"/>')
+    body.append(f'<circle cx="{x + 188}" cy="126.5" r="3.4" fill="{SILVER}"/>')
+    body.append(text(x + 198, 131, "AI / ML ENGINEER", 10.5, LIGHT, 600, mono=True, spacing=1.2))
+    body.append(text(x, 174, HEADLINE, 21.5, LIGHT, 600, spacing=0.2))
     # about
     wrap = textwrap.wrap(ABOUT, width=100)
     for i, line in enumerate(wrap[:2]):
-        body.append(text(x, 266 + i * 25, line, 16, SILVER, 400))
-    body.append(text(x, 324, "FUTURISTIC PROFILE DASHBOARD · MONOCHROME EDITION", 10.5, "#4A4A4A", 500, mono=True, spacing=1.8))
+        body.append(text(x, 210 + i * 25, line, 16, SILVER, 400))
     # decorative social glyphs (visual only; banner itself links to GitHub)
     for i, icon in enumerate(["linkedin", "github"]):
         cx = 1112 - i * 44
-        body.append(f'<circle cx="{cx}" cy="286" r="16" fill="{CHARCOAL}" stroke="{BORDER}" stroke-width="1"/>')
-        body.append(glyph_group(icon, cx - 8.5, 277.5, 17, SILVER))
+        body.append(f'<circle cx="{cx}" cy="230" r="16" fill="{CHARCOAL}" stroke="{BORDER}" stroke-width="1"/>')
+        body.append(glyph_group(icon, cx - 8.5, 221.5, 17, SILVER))
     return svg_doc(w, h, "".join(body), defs, f"{NAME} — {HEADLINE}")
 
 
-def build_heading(index: str, title: str, subtitle: str) -> str:
+def build_heading(title: str, subtitle: str) -> str:
     w, h = 1200, 92
     defs = f'<linearGradient id="hg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{CHARCOAL}"/><stop offset="1" stop-color="{DEEP}"/></linearGradient>'
     body = [
         f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="12" fill="{BLACK}" stroke="{BORDER}" stroke-width="1.2"/>',
-        f'<rect x="22" y="22" width="4" height="48" rx="2" fill="{SILVER}"/>',
-        text(42, 37, index, 12, SLATE, 500, mono=True, spacing=2),
-        text(42, 68, title, 27, WHITE, 700, mono=True, spacing=2.4),
+        f'<rect x="22" y="26" width="4" height="36" rx="2" fill="{SILVER}"/>',
+        text(42, 54, title, 27, WHITE, 700, mono=True, spacing=2.4),
         f'<line x1="42" y1="78" x2="600" y2="78" stroke="{GRAPHITE}" stroke-width="1"/>',
         f'<rect x="610" y="74" width="8" height="8" fill="{BLACK}" stroke="{SILVER}" stroke-width="1.2"/>',
         f'<line x1="626" y1="78" x2="{w-30}" y2="78" stroke="#1E1E1E" stroke-width="1"/>',
@@ -352,7 +349,7 @@ def build_repo_card(repo: dict, index: int, summary: str) -> str:
         glyph_group("g:repo", 26, 24, 21, SILVER, 1.6),
         text(56, 42, repo["name"], 22, WHITE, 700, spacing=-0.2),
         text(w - 26, 40, f"0{index + 1} · PINNED", 10.5, "#4A4A4A", 500, anchor="end", mono=True, spacing=1.6),
-        text(26, 62, f"{USER} /", 11.5, SLATE, 400, mono=True),
+        text(26, 62, USER, 11.5, SLATE, 400, mono=True),
     ]
     for i, line in enumerate(lines[:2]):
         body.append(text(26, 90 + i * 23, line, 15, SILVER, 400))
@@ -450,8 +447,6 @@ def build_footer() -> str:
         glyph_group("github", 494, 20, 22, SILVER),
         text(526, 38, f"GitHub @{USER}", 18, WHITE, 600, spacing=0.2),
         text(w // 2, 62, f"github.com/{USER}", 12, SLATE, 500, anchor="middle", mono=True, spacing=1.4),
-        text(34, 44, "PROFILE · END", 10, "#444444", 500, mono=True, spacing=1.6),
-        text(w - 34, 44, "END · 007", 10, "#444444", 500, anchor="end", mono=True, spacing=1.6),
     ]
     return svg_doc(w, h, "".join(body), defs, f"GitHub @{USER}")
 
@@ -817,10 +812,10 @@ def main() -> int:
     (ASSETS / "footer.svg").write_text(build_footer(), encoding="utf-8")
 
     (ASSETS / "headings" / "projects.svg").write_text(
-        build_heading("01", "PROJECTS", "Pinned repositories · GitHub data"), encoding="utf-8"
+        build_heading("PROJECTS", "Pinned repositories"), encoding="utf-8"
     )
     (ASSETS / "headings" / "activity.svg").write_text(
-        build_heading("02", "ACTIVITY_MATRIX", "Real contribution calendar · aeroplane flyover"), encoding="utf-8"
+        build_heading("ACTIVITY_MATRIX", "Real contribution calendar"), encoding="utf-8"
     )
 
     (ASSETS / "icons" / "linkedin-pill.svg").write_text(

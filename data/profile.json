@@ -2,7 +2,7 @@
   "login": "kushyadav48",
   "name": "Kush Yadav",
   "avatar_url": "https://avatars.githubusercontent.com/u/199627048?v=4",
-  "public_repos": 10,
+  "public_repos": 5,
   "followers": 0,
   "total_stars": 0,
   "pinned": [
@@ -11,8 +11,8 @@
     "agentic_quant_lab",
     "kushyadav48"
   ],
-  "contributions_total": 122,
-  "fetched_at": "2026-12-29T05:03:24Z",
+  "contributions_total": 99,
+  "fetched_at": "2026-12-29T12:37:12Z",
   "repos": [
     {
       "name": "kushyadav48",
@@ -21,7 +21,7 @@
       "language": "Python",
       "stargazers_count": 0,
       "forks_count": 0,
-      "pushed_at": "2026-12-29T05:03:06Z",
+      "pushed_at": "2026-12-29T05:03:28Z",
       "fork": false
     },
     {
@@ -51,57 +51,7 @@
       "language": "Python",
       "stargazers_count": 0,
       "forks_count": 0,
-      "pushed_at": "2026-12-15T20:34:36Z",
-      "fork": false
-    },
-    {
-      "name": "ml-project",
-      "html_url": "https://github.com/kushyadav48/ml-project",
-      "description": null,
-      "language": "Python",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "pushed_at": "2026-08-04T12:44:41Z",
-      "fork": false
-    },
-    {
-      "name": "swiggy-top3-recco",
-      "html_url": "https://github.com/kushyadav48/swiggy-top3-recco",
-      "description": null,
-      "language": "Makefile",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "pushed_at": "2026-07-21T15:40:38Z",
-      "fork": false
-    },
-    {
-      "name": "swiggy-top-3",
-      "html_url": "https://github.com/kushyadav48/swiggy-top-3",
-      "description": null,
-      "language": "Makefile",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "pushed_at": "2026-07-14T14:53:46Z",
-      "fork": false
-    },
-    {
-      "name": "mlops",
-      "html_url": "https://github.com/kushyadav48/mlops",
-      "description": "mlops",
-      "language": null,
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "pushed_at": "2026-07-10T06:12:54Z",
-      "fork": false
-    },
-    {
-      "name": "mlopssss",
-      "html_url": "https://github.com/kushyadav48/mlopssss",
-      "description": "sssss",
-      "language": null,
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "pushed_at": "2026-07-09T06:27:02Z",
+      "pushed_at": "2026-12-29T07:31:54Z",
       "fork": false
     },
     {
